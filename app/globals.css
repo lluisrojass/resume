@@ -1,0 +1,128 @@
+body { margin: 0; background: black; color: white; }
+.resume {
+  --focus: white;
+  --selection: rgb(255 255 255 / 30%);
+  --paper: #000;
+  background: var(--paper);
+}
+.resume[data-theme="light"] {
+  --focus: #5036bc;
+  --selection: rgb(85 65 215 / 24%);
+  --paper: #f8f8fc;
+  color: #171729;
+}
+/* Match the system before the static page hydrates. */
+@media (prefers-color-scheme: light) {
+  .resume[data-theme="system"] {
+    --paper: #f8f8fc;
+    color: #171729;
+  }
+}
+#efecto { position: fixed; inset: 0; }
+
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+
+.experiment { height: 180vh; }
+/* OrbitControls sets touch-action inline. Keep vertical swipes native. */
+#efecto canvas { touch-action: pan-y !important; }
+
+/* Real document text provides selection, links and a fallback before WebGL loads. */
+.transcript {
+  position: relative;
+  margin-inline: auto;
+  min-height: 100vh;
+  padding-bottom: 2.4rem;
+  box-sizing: border-box;
+  font: clamp(11.2px, .952vw, 13.6px)/1.55 "JetBrains Mono", monospace;
+  font-variant-ligatures: none;
+  cursor: text;
+  user-select: text;
+}
+.transcript[data-painted] { color: transparent; }
+.transcript ::selection { background: var(--selection); }
+.transcript a { color: inherit; }
+.transcript :is(a,button):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.transcript :is(h1,h2,h3,p,ul) { margin: 0; }
+.transcript header {
+  --portrait-width: clamp(120px, 10.5vw, 144px);
+  --overhang: 58px;
+  --header-top: max(16px, 2.8vh);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  /* Keep the 44px theme button below the portrait with room for its lift. */
+  min-height: calc(var(--portrait-width) + 52px);
+  padding: var(--header-top) 0 max(8px, 4.8vh - 12px);
+  font-size: 12.8px;
+}
+#portrait-slot {
+  position: absolute;
+  top: var(--header-top);
+  right: calc(-1 * var(--overhang));
+  width: var(--portrait-width);
+  aspect-ratio: 1;
+  cursor: default;
+  user-select: none;
+}
+#portrait-slot:not([data-ready]) {
+  background: url("/portrait.png") 0 0 / 1800% 1600% no-repeat;
+  image-rendering: pixelated;
+}
+.transcript h1 { font-size: clamp(38.4px, 4.4vw, 60.8px); line-height: 1.15; margin-bottom: 6.4px; }
+.transcript h2 { font-size: min(5.4vw, 34px); line-height: 1.2; }
+.transcript h3 { font-size: 1em; font-weight: 400; }
+.transcript .pair { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 12.8px; }
+.transcript .pair p { font-size: .93em; }
+.transcript ul { list-style: none; padding: 6.4px 0 9.6px 18.4px; }
+.transcript li { margin-bottom: 5.6px; }
+.transcript article { margin-bottom: 16px; }
+.transcript article:not(:last-child) { margin-bottom: 63.36px; }
+@media (max-width: 849px) {
+  .transcript :is(h1,h2,h3,p,a,li) { pointer-events: auto; }
+  .transcript header {
+    --portrait-width: clamp(78px, 25vw, 130px);
+    --overhang: 0.9375rem;
+    font-size: 10.4px;
+  }
+  .transcript h1 { font-size: 7.2vw; }
+}
+
+.transcript {
+  width: min(704px, 56.8vw);
+  pointer-events: none;
+}
+.transcript :is(header, article) {
+  position: relative;
+  pointer-events: auto;
+}
+#ibm-slot, #publicis-slot {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(67.5%, 42vh, 380px);
+  aspect-ratio: 2;
+  pointer-events: none;
+}
+@media (max-width: 849px) {
+  .transcript { width: 100%; padding-inline: 1rem; }
+  #ibm-slot, #publicis-slot { width: min(53.04vw, 42vh); }
+}
+
+.transcript header p {
+  max-width: min(62ch, calc(100% - var(--portrait-width) + var(--overhang) - 1.5rem));
+  font-size: max(12px, 1em);
+}
+.transcript .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.transcript .actions button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+.transcript nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.transcript nav a { min-width: 44px; line-height: 44px; }
+.transcript[data-painted] nav a { width: 44px; font-size: 9px; text-decoration: none; }
